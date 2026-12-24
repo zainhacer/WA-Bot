@@ -4,7 +4,7 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
-    - cron: "0 */5 * * *"   # UTC
+    - cron: "0 */5 * * *"
 permissions:
   contents: write
 concurrency:
@@ -26,13 +26,19 @@ jobs:
         id: restore
         run: |
           set -euo pipefail
-          test -n "$SESSION_KEY" || { echo "Missing SESSION_KEY secret"; exit 1; }
-          git fetch --depth=1 origin session
-          git show FETCH_HEAD:session.enc | openssl enc -d -aes-256-cbc -pbkdf2 -pass env:SESSION_KEY | tar xz
+          test -n "$SESSION_KEY" || { echo "SESSION_KEY secret missing"; exit 1; }
+          found=0
+          git ls-remote --exit-code --heads origin session || found=$?
+          if [ "$found" -eq 0 ]; then
+            git fetch --depth=1 origin session
+            git show FETCH_HEAD:session.enc | openssl enc -d -aes-256-cbc -pbkdf2 -pass env:SESSION_KEY | tar xz
+          elif [ "$found" -ne 2 ]; then
+            exit 1
+          fi
       - name: Run bot
         run: |
           code=0
-          timeout --signal=TERM --kill-after=30s 285m node index.js || code=$?
+          env -u CI PAIRING_CODE=1 timeout --kill-after=30s 285m node index.js || code=$?
           [ "$code" -eq 124 ] || exit "$code"
       - name: Save session
         if: always() && steps.restore.outcome == 'success'
@@ -40,11 +46,11 @@ jobs:
           TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          test -f auth_info/creds.json || exit 0
+          grep -q '"account"' auth_info/creds.json 2>/dev/null || exit 0
           mkdir /tmp/s
           tar cz auth_info | openssl enc -aes-256-cbc -pbkdf2 -pass env:SESSION_KEY -out /tmp/s/session.enc
           cd /tmp/s
           git init -q -b session
           git add session.enc
-          git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "session"
+          git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm session
           git push -qf "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}" session
