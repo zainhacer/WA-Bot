@@ -10,7 +10,7 @@ const SETTINGS = {
   BUSINESS_TYPE: "IT & Software Development Services",
   CITY: "Haveli Lakha, Okara, Pakistan",
   COUNTRY: "Pakistan",
-  PHONE: "+923136499389",
+  PHONE: "923136499389",
   WHATSAPP_NUMBER: "923136499389", // bot number, e.g. 923001234567
   OWNER_NUMBER: "923136499389", // e.g. 923001234567
   WORKING_HOURS: "24/7",
