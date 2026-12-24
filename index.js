@@ -6,14 +6,14 @@ import qrcode from "qrcode-terminal";
 
 /* ========== SETTINGS: edit this block ========== */
 const SETTINGS = {
-  BUSINESS_NAME: "[Your Business Name]",
+  BUSINESS_NAME: "Codivra",
   BUSINESS_TYPE: "IT & Software Development Services",
-  CITY: "[Your City, Pakistan]",
+  CITY: "Haveli Lakha, Okara, Pakistan",
   COUNTRY: "Pakistan",
-  PHONE: "[Your Contact Number]",
-  WHATSAPP_NUMBER: "[Your WhatsApp Number]", // bot number, e.g. 923001234567
-  OWNER_NUMBER: "[Your Number for Notifications]", // e.g. 923001234567
-  WORKING_HOURS: "[Working Hours]",
+  PHONE: "+923136499389",
+  WHATSAPP_NUMBER: "923136499389", // bot number, e.g. 923001234567
+  OWNER_NUMBER: "923136499389", // e.g. 923001234567
+  WORKING_HOURS: "24/7",
   LANGUAGE: "English and Urdu",
   CURRENCY: "PKR",
   RESPONSE_STYLE: "Professional, friendly, short and helpful" // guidance for editors of the texts
